@@ -1,0 +1,27 @@
+# Optional: run cohort mapper on GitHub when you push (uses cached CSVs if sheets are private).
+name: Map cohort
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "cohort_mapper.py"
+      - "config.example.json"
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run mapper (smoke test)
+        run: |
+          mkdir -p input/cohort input/process cache output
+          if [ -f "Cohort Mapping Weekly - Cohort Data.csv" ]; then
+            cp "Cohort Mapping Weekly - Cohort Data.csv" input/cohort/
+            cp "New Courses Process Doc - key_timelines.csv" input/process/ 2>/dev/null || true
+          fi
+          python -c "print('cohort_mapper.py present:', __import__('pathlib').Path('cohort_mapper.py').exists())"

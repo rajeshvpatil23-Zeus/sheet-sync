@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local config (sheet URLs — copy from config.example.json)
+config.json
+
+# Downloaded / generated data (recreated on each Map cohort run)
+cache/
+output/*.csv
+
+# Large local CSV exports (optional backups in project root)
+*.csv
+!config.example.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Uploads / temp
+uploads/
