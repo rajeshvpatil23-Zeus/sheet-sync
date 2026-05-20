@@ -24,7 +24,7 @@ output/           — dated mapping results (auto)
 **One-time setup**
 
 1. Install [Git](https://git-scm.com/) and sign in to GitHub.
-2. Repo: [github.com/rajeshvpatil23/NCPD-Connection](https://github.com/rajeshvpatil23/NCPD-Connection)
+2. Repo: [github.com/rajeshvpatil23-Zeus/NCPD-Connection](https://github.com/rajeshvpatil23-Zeus/NCPD-Connection)
 3. In this folder, run **`Setup GitHub.bat`** once (or follow commands below).
 4. Log in: `gh auth login` (if you use GitHub CLI).
 
