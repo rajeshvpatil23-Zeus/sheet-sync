@@ -1,43 +1,55 @@
-# Cohort Mapping Automation
+# Sheet Sync — Cohort Mapping
 
-Maps cohort rows to the New Courses Process Doc and exports batch dates, prefixes, and LMS fields.
+Maps **Cohort Data** to **New course Process Doc** and exports batch timelines.
+
+**Repo:** [github.com/rajeshvpatil23-Zeus/sheet-sync](https://github.com/rajeshvpatil23-Zeus/sheet-sync)
+
+## Project layout
+
+```
+sheet-sync/
+├── Map cohort.bat          ← RUN THIS (main command)
+├── Do Everything.bat       ← shortcuts to scripts/
+├── Push to GitHub.bat
+├── config.json             ← your sheet URLs (not on GitHub)
+├── config.example.json
+├── README.md
+│
+├── src/
+│   └── cohort_mapper.py    ← mapping logic
+│
+├── scripts/                ← Git & utility scripts
+│   ├── Do Everything.bat
+│   ├── Push to GitHub.bat
+│   └── Auto sync GitHub.bat
+│
+└── data/
+    ├── input/cohort/       ← optional local CSV uploads
+    ├── input/process/
+    ├── cache/              ← latest Google Sheet downloads
+    ├── output/             ← dated mapping results
+    └── archive/            ← old CSV backups
+```
 
 ## Quick start
 
-1. Copy `config.example.json` to `config.json` and add your Google Sheet URLs + tab names.
-2. Share sheets: **Anyone with the link → Viewer**.
-3. Double-click **`Map cohort.bat`** (or run `python cohort_mapper.py`).
+1. Copy `config.example.json` → `config.json` (if needed).
+2. Share Google Sheets: **Anyone with the link → Viewer**.
+3. Double-click **`Map cohort.bat`**.
 
-Output: `output/cohort_mapping_YYYY-MM-DD_HHMMSS.csv`
-
-## Folder layout
-
-```
-input/cohort/     — optional local cohort CSVs
-input/process/    — optional local process CSVs
-cache/            — latest sheet downloads (auto)
-output/           — dated mapping results (auto)
-```
-
-## Push to GitHub
-
-**GitHub repo:** [rajeshvpatil23-Zeus/sheet-sync](https://github.com/rajeshvpatil23-Zeus/sheet-sync)
-
-1. **`Do Everything.bat`** — login (if needed) + push all code  
-2. **`Push to GitHub.bat`** — push after future changes
-
-**After you change code**
-
-- Run **`Push to GitHub.bat`** — commits and pushes your changes.
-
-**Auto-push on save (optional)**
-
-- Run **`Auto sync GitHub.bat`** — watches this folder and pushes when you save `.py`, `.json`, `.bat`, or `.md` files. Leave the window open while you work.
+Output: `data/output/cohort_mapping_YYYY-MM-DD_HHMMSS.csv`
 
 ## Commands
 
-| Action | Command |
-|--------|---------|
-| Map cohorts | `Map cohort` or `Map cohort.bat` |
-| Push changes | `Push to GitHub.bat` |
-| Auto push | `Auto sync GitHub.bat` |
+| Action | Run |
+|--------|-----|
+| **Map cohorts** | `Map cohort.bat` |
+| Push code to GitHub | `Push to GitHub.bat` |
+| Open repo | `scripts/Create Repo in Browser.bat` |
+
+## Google Sheets (config.json)
+
+| Tab | Purpose |
+|-----|---------|
+| Cohort Data | Cohort list (id, name, test_week, track_name, institute) |
+| New course Process Doc | Batch names, foundation & batch start dates |

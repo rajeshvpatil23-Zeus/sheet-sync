@@ -22,19 +22,21 @@ from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = ROOT / "config.json"
+DATA_DIR = ROOT / "data"
 
 # Folders (overridden from config.json)
-INPUT_DIR = ROOT / "input"
+INPUT_DIR = DATA_DIR / "input"
 INPUT_COHORT_DIR = INPUT_DIR / "cohort"
 INPUT_PROCESS_DIR = INPUT_DIR / "process"
-OUTPUT_DIR = ROOT / "output"
-CACHE_DIR = ROOT / "cache"
+OUTPUT_DIR = DATA_DIR / "output"
+CACHE_DIR = DATA_DIR / "cache"
+ARCHIVE_DIR = DATA_DIR / "archive"
 
-# Legacy fallbacks in project root
-DEFAULT_COHORT = ROOT / "Cohort Mapping Weekly - Cohort Data.csv"
-DEFAULT_PROCESS = ROOT / "New Courses Process Doc - key_timelines.csv"
+# Legacy CSV backups
+DEFAULT_COHORT = ARCHIVE_DIR / "Cohort Mapping Weekly - Cohort Data.csv"
+DEFAULT_PROCESS = ARCHIVE_DIR / "New Courses Process Doc - key_timelines.csv"
 
 COHORT_FILE = DEFAULT_COHORT
 PROCESS_FILE = DEFAULT_PROCESS
@@ -179,14 +181,17 @@ def load_config() -> dict:
 
 
 def apply_folder_config(cfg: dict) -> None:
-    global INPUT_DIR, INPUT_COHORT_DIR, INPUT_PROCESS_DIR, OUTPUT_DIR, CACHE_DIR
+    global INPUT_DIR, INPUT_COHORT_DIR, INPUT_PROCESS_DIR, OUTPUT_DIR, CACHE_DIR, DATA_DIR, ARCHIVE_DIR
     folders = cfg.get("folders", {})
-    INPUT_DIR = ROOT / folders.get("input", "input")
+    data_root = ROOT / folders.get("data", "data")
+    DATA_DIR = data_root
+    INPUT_DIR = data_root / folders.get("input", "input")
     INPUT_COHORT_DIR = INPUT_DIR / "cohort"
     INPUT_PROCESS_DIR = INPUT_DIR / "process"
-    OUTPUT_DIR = ROOT / folders.get("output", "output")
-    CACHE_DIR = ROOT / folders.get("cache", "cache")
-    for d in (INPUT_COHORT_DIR, INPUT_PROCESS_DIR, OUTPUT_DIR, CACHE_DIR):
+    OUTPUT_DIR = data_root / folders.get("output", "output")
+    CACHE_DIR = data_root / folders.get("cache", "cache")
+    ARCHIVE_DIR = data_root / "archive"
+    for d in (INPUT_COHORT_DIR, INPUT_PROCESS_DIR, OUTPUT_DIR, CACHE_DIR, ARCHIVE_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -354,7 +359,7 @@ def resolve_data_path(
     if source in ("ask", "local", ""):
         files = list_csv_files(input_folder)
         if not files and fallback.exists():
-            return fallback, "legacy (project root)"
+            return fallback, "data/archive (backup CSV)"
         if select_on_run or source == "ask":
             path = pick_csv_file(input_folder, label, cli_file)
             return path, "input folder (selected)"
@@ -363,7 +368,7 @@ def resolve_data_path(
         raise FileNotFoundError(f"No {label} data found")
 
     if fallback.exists():
-        return fallback, "legacy (project root)"
+        return fallback, "data/archive (backup CSV)"
     raise FileNotFoundError(f"Unknown source '{source}' for {label}")
 
 
@@ -375,19 +380,21 @@ def make_output_path(cfg: dict) -> Path:
 
 
 def prepare_data_files(args: argparse.Namespace) -> None:
-    global COHORT_FILE, PROCESS_FILE, OUTPUT_FILE
+    global COHORT_FILE, PROCESS_FILE, OUTPUT_FILE, DEFAULT_COHORT, DEFAULT_PROCESS
     cfg = load_config()
     apply_folder_config(cfg if cfg else {"folders": {}})
+    DEFAULT_COHORT = ARCHIVE_DIR / "Cohort Mapping Weekly - Cohort Data.csv"
+    DEFAULT_PROCESS = ARCHIVE_DIR / "New Courses Process Doc - key_timelines.csv"
 
     select_on_run = cfg.get("select_file_on_run", True) if cfg else True
     if args.cohort_file:
         select_on_run = False
 
     print("Cohort Mapping - data sources")
-    print(f"  input/cohort/  -> {INPUT_COHORT_DIR}")
-    print(f"  input/process/ -> {INPUT_PROCESS_DIR}")
-    print(f"  output/        -> {OUTPUT_DIR}")
-    print(f"  cache/         -> {CACHE_DIR}")
+    print(f"  data/input/cohort/  -> {INPUT_COHORT_DIR}")
+    print(f"  data/input/process/ -> {INPUT_PROCESS_DIR}")
+    print(f"  data/output/        -> {OUTPUT_DIR}")
+    print(f"  data/cache/         -> {CACHE_DIR}")
     print()
 
     if not cfg:

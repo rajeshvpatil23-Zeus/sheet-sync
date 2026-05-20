@@ -2,26 +2,19 @@
 __pycache__/
 *.py[cod]
 .venv/
-venv/
 
-# Local config (sheet URLs — copy from config.example.json)
+# Local config (sheet URLs)
 config.json
 
-# Downloaded / generated data (recreated on each Map cohort run)
-cache/*
-!cache/.gitkeep
-output/*
-!output/.gitkeep
-
-# Large local CSV exports (optional backups in project root)
-*.csv
-!config.example.json
+# Generated / downloaded data
+data/cache/*
+!data/cache/.gitkeep
+data/output/*
+!data/output/.gitkeep
+data/archive/*.csv
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-
-# Uploads / temp
-uploads/

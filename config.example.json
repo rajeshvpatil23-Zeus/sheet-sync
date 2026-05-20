@@ -1,5 +1,6 @@
 {
   "folders": {
+    "data": "data",
     "input": "input",
     "output": "output",
     "cache": "cache"
@@ -7,23 +8,23 @@
   "cohort": {
     "source": "google_sheet",
     "google_sheet": {
-      "url": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
+      "url": "https://docs.google.com/spreadsheets/d/1vuBiu2wQtcdGpAgWridz0goS2ToiZPtoJH6UTFq3I_U/edit",
       "tab_name": "Cohort Data",
-      "tab_gid": ""
+      "tab_gid": "2053590065"
     },
     "local_file": ""
   },
   "process_doc": {
     "source": "google_sheet",
     "google_sheet": {
-      "url": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
+      "url": "https://docs.google.com/spreadsheets/d/1vuBiu2wQtcdGpAgWridz0goS2ToiZPtoJH6UTFq3I_U/edit",
       "tab_name": "New course Process Doc",
-      "tab_gid": ""
+      "tab_gid": "260798454"
     },
     "local_file": ""
   },
   "output": {
     "prefix": "cohort_mapping"
   },
-  "select_file_on_run": true
+  "select_file_on_run": false
 }
