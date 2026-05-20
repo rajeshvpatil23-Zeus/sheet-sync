@@ -21,12 +21,10 @@ output/           — dated mapping results (auto)
 
 ## Push to GitHub
 
-**One-time setup**
+**GitHub repo:** [rajeshvpatil23-Zeus/sheet-sync](https://github.com/rajeshvpatil23-Zeus/sheet-sync)
 
-1. Install [Git](https://git-scm.com/) and sign in to GitHub.
-2. Repo: [github.com/rajeshvpatil23-Zeus/NCPD-Connection](https://github.com/rajeshvpatil23-Zeus/NCPD-Connection)
-3. In this folder, run **`Setup GitHub.bat`** once (or follow commands below).
-4. Log in: `gh auth login` (if you use GitHub CLI).
+1. **`Do Everything.bat`** — login (if needed) + push all code  
+2. **`Push to GitHub.bat`** — push after future changes
 
 **After you change code**
 

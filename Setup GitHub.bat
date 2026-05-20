@@ -30,10 +30,7 @@ echo Next steps:
 echo   1. Create empty repo on https://github.com/new
 echo   2. Run these commands ^(replace YOUR_USER and REPO^):
 echo.
-echo      git remote add origin https://github.com/rajeshvpatil23-Zeus/NCPD-Connection.git
+echo      git remote add origin https://github.com/rajeshvpatil23-Zeus/sheet-sync.git
 echo      git push -u origin main
-echo.
-echo   Or if GitHub CLI is logged in:
-echo      gh repo create NCPD-Connection --public --source=. --remote=origin --push
 echo.
 pause

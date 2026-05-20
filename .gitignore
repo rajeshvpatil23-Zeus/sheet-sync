@@ -8,8 +8,10 @@ venv/
 config.json
 
 # Downloaded / generated data (recreated on each Map cohort run)
-cache/
-output/*.csv
+cache/*
+!cache/.gitkeep
+output/*
+!output/.gitkeep
 
 # Large local CSV exports (optional backups in project root)
 *.csv
