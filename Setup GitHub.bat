@@ -30,10 +30,10 @@ echo Next steps:
 echo   1. Create empty repo on https://github.com/new
 echo   2. Run these commands ^(replace YOUR_USER and REPO^):
 echo.
-echo      git remote add origin https://github.com/YOUR_USER/REPO.git
+echo      git remote add origin https://github.com/rajeshvpatil23/NCPD-Connection.git
 echo      git push -u origin main
 echo.
 echo   Or if GitHub CLI is logged in:
-echo      gh repo create cohort-mapping-automation --public --source=. --push
+echo      gh repo create NCPD-Connection --public --source=. --remote=origin --push
 echo.
 pause
